@@ -1,0 +1,2608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mada Contribution App</title>
+    <style>
+        :root {
+            --primary-color: #6c5ce7;
+            --secondary-color: #a29bfe;
+            --success-color: #00b894;
+            --danger-color: #d63031;
+            --warning-color: #fdcb6e;
+            --info-color: #0984e3;
+            --light-color: #f5f6fa;
+            --dark-color: #2d3436;
+            --glass-color: rgba(255, 255, 255, 0.2);
+            --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            --border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Glassmorphism Card */
+        .card {
+            background: var(--glass-color);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            border: var(--border);
+            margin-bottom: 20px;
+        }
+
+        /* Header Styles */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #fff, #a29bfe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header p {
+            opacity: 0.8;
+            font-size: 14px;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: none;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 0 2px var(--secondary-color);
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Button Styles */
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5a4bd1;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #8c7ae6;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #00a884;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        .btn-warning {
+            background: var(--warning-color);
+            color: var(--dark-color);
+        }
+
+        .btn-warning:hover {
+            background: #fdca4e;
+            transform: translateY(-2px);
+        }
+
+        .btn-info {
+            background: var(--info-color);
+            color: white;
+        }
+
+        .btn-info:hover {
+            background: #0984d3;
+            transform: translateY(-2px);
+        }
+
+        .btn-sm {
+            padding: 8px 15px;
+            font-size: 14px;
+        }
+
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-tab {
+            padding: 10px 15px;
+            cursor: pointer;
+            position: relative;
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+
+        .nav-tab.active {
+            opacity: 1;
+            font-weight: 600;
+        }
+
+        .nav-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary-color);
+            border-radius: 3px 3px 0 0;
+        }
+
+        /* Table Styles */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        .table th, .table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .table th {
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .table tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .badge-warning {
+            background: var(--warning-color);
+            color: var(--dark-color);
+        }
+
+        .badge-danger {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        .badge-info {
+            background: var(--info-color);
+            color: white;
+        }
+
+        /* Alert */
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .alert-success {
+            background: rgba(0, 184, 148, 0.2);
+            border-left: 4px solid var(--success-color);
+        }
+
+        .alert-danger {
+            background: rgba(214, 48, 49, 0.2);
+            border-left: 4px solid var(--danger-color);
+        }
+
+        .alert-warning {
+            background: rgba(253, 203, 110, 0.2);
+            border-left: 4px solid var(--warning-color);
+        }
+
+        .alert-info {
+            background: rgba(9, 132, 227, 0.2);
+            border-left: 4px solid var(--info-color);
+        }
+
+        .alert-icon {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            padding: 25px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: var(--shadow);
+            border: var(--border);
+            transform: translateY(-20px);
+            transition: all 0.3s ease;
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h3 {
+            font-size: 20px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-close:hover {
+            opacity: 1;
+        }
+
+        /* Dashboard Stats */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        /* Contribution Types */
+        .contribution-types {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .contribution-type {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .contribution-type:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .contribution-type.active {
+            background: var(--primary-color);
+            box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4);
+        }
+
+        .contribution-type h4 {
+            margin-bottom: 5px;
+        }
+
+        .contribution-type p {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        /* File Upload */
+        .file-upload {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .file-upload-input {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .file-upload-label {
+            display: block;
+            padding: 12px;
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .file-upload-label:hover {
+            border-color: var(--primary-color);
+            background: rgba(108, 92, 231, 0.1);
+        }
+
+        .file-upload-label i {
+            display: block;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 400px) {
+            .stats-container, .contribution-types {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+            }
+            
+            .nav-tab {
+                text-align: center;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            
+            .nav-tab.active::after {
+                display: none;
+            }
+        }
+
+        /* Utility Classes */
+        .text-center {
+            text-align: center;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .mb-0 {
+            margin-bottom: 0;
+        }
+
+        .mt-20 {
+            margin-top: 20px;
+        }
+
+        .d-flex {
+            display: flex;
+        }
+
+        .justify-between {
+            justify-content: space-between;
+        }
+
+        .align-center {
+            align-items: center;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            width: 40px;
+            height: 40px;
+            margin: 20px auto;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 4px solid var(--primary-color);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Account Info */
+        .account-info {
+            margin-bottom: 20px;
+        }
+
+        .account-info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .account-info-item:last-child {
+            border-bottom: none;
+        }
+
+        .account-info-label {
+            font-weight: 500;
+            opacity: 0.8;
+        }
+
+        .account-info-value {
+            font-weight: 600;
+        }
+
+        /* Withdrawal Options */
+        .withdrawal-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .withdrawal-option {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .withdrawal-option:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .withdrawal-option.active {
+            background: var(--primary-color);
+            box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4);
+        }
+
+        .withdrawal-option h4 {
+            margin-bottom: 5px;
+        }
+
+        .withdrawal-option p {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        /* Switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--success-color);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="app-container">
+        <!-- Authentication Screens -->
+        <div id="auth-screen">
+            <div class="header">
+                <h1>Mada Contribution App</h1>
+                <p>Manage your contributions and withdrawals with ease</p>
+            </div>
+
+            <div class="card" id="login-card">
+                <div class="nav-tabs">
+                    <div class="nav-tab active" id="login-tab">Login</div>
+                    <div class="nav-tab" id="register-tab">Register</div>
+                </div>
+
+                <div id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" class="form-control" placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" class="form-control" placeholder="Enter your password">
+                    </div>
+                    <button class="btn btn-primary" id="login-btn">Login</button>
+                </div>
+
+                <div id="register-form" class="hidden">
+                    <div class="form-group">
+                        <label for="register-name">Full Name</label>
+                        <input type="text" id="register-name" class="form-control" placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email</label>
+                        <input type="email" id="register-email" class="form-control" placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <input type="password" id="register-password" class="form-control" placeholder="Create a password">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-phone">Phone Number</label>
+                        <input type="tel" id="register-phone" class="form-control" placeholder="Enter your phone number">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-bank">Bank Name</label>
+                        <input type="text" id="register-bank" class="form-control" placeholder="Enter your bank name">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-account">Account Number</label>
+                        <input type="text" id="register-account" class="form-control" placeholder="Enter your account number">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-account-name">Account Name</label>
+                        <input type="text" id="register-account-name" class="form-control" placeholder="Enter your account name">
+                    </div>
+                    <button class="btn btn-primary" id="register-btn">Register</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Screens -->
+        <div id="admin-screen" class="hidden">
+            <div class="header">
+                <h1>Admin Dashboard</h1>
+                <div class="d-flex justify-between align-center">
+                    <p>Welcome back, <span id="admin-name"></span></p>
+                    <button class="btn btn-sm btn-danger" id="admin-logout">Logout</button>
+                </div>
+            </div>
+
+            <div class="nav-tabs">
+                <div class="nav-tab active" data-tab="dashboard">Dashboard</div>
+                <div class="nav-tab" data-tab="users">Users</div>
+                <div class="nav-tab" data-tab="contributions">Contributions</div>
+                <div class="nav-tab" data-tab="withdrawals">Withdrawals</div>
+            </div>
+
+            <!-- Admin Dashboard -->
+            <div class="tab-content" id="admin-dashboard">
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <h3 id="total-users">0</h3>
+                        <p>Total Users</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="active-users">0</h3>
+                        <p>Active Users</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="total-contributions">₦0</h3>
+                        <p>Total Contributions</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="pending-contributions">0</h3>
+                        <p>Pending Contributions</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="pending-withdrawals">0</h3>
+                        <p>Pending Withdrawals</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="total-withdrawals">₦0</h3>
+                        <p>Total Withdrawals</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Recent Contributions</h3>
+                    <div class="table-responsive">
+                        <table class="table" id="recent-contributions-table">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Amount</th>
+                                    <th>Type</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Filled by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Recent Withdrawal Requests</h3>
+                    <div class="table-responsive">
+                        <table class="table" id="recent-withdrawals-table">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Amount</th>
+                                    <th>Type</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Filled by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Users Management -->
+            <div class="tab-content hidden" id="admin-users">
+                <div class="card">
+                    <div class="d-flex justify-between align-center mb-20">
+                        <h3>Manage Users</h3>
+                        <button class="btn btn-sm btn-primary" id="add-user-btn">Add User</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table" id="users-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Filled by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Contributions Management -->
+            <div class="tab-content hidden" id="admin-contributions">
+                <div class="card">
+                    <h3>Pending Contributions</h3>
+                    <div class="table-responsive">
+                        <table class="table" id="pending-contributions-table">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Amount</th>
+                                    <th>Type</th>
+                                    <th>Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Filled by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Contribution Types</h3>
+                    <div class="d-flex justify-between align-center mb-20">
+                        <p>Manage contribution types and amounts</p>
+                        <button class="btn btn-sm btn-primary" id="add-contribution-type-btn">Add Type</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table" id="contribution-types-table">
+                            <thead>
+                                <tr>
+                                    <th>Type</th>
+                                    <th>Min Amount</th>
+                                    <th>Max Amount</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Filled by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Withdrawals Management -->
+            <div class="tab-content hidden" id="admin-withdrawals">
+                <div class="card">
+                    <h3>Pending Withdrawal Requests</h3>
+                    <div class="table-responsive">
+                        <table class="table" id="pending-withdrawals-table">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Amount</th>
+                                    <th>Type</th>
+                                    <th>Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Filled by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Withdrawal Charges</h3>
+                    <div class="table-responsive">
+                        <table class="table" id="withdrawal-charges-table">
+                            <thead>
+                                <tr>
+                                    <th>Withdrawal Type</th>
+                                    <th>Charge (%)</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Filled by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customer Screens -->
+        <div id="customer-screen" class="hidden">
+            <div class="header">
+                <h1>My Contributions</h1>
+                <div class="d-flex justify-between align-center">
+                    <p>Welcome, <span id="customer-name"></span></p>
+                    <button class="btn btn-sm btn-danger" id="customer-logout">Logout</button>
+                </div>
+            </div>
+
+            <div class="nav-tabs">
+                <div class="nav-tab active" data-tab="dashboard">Dashboard</div>
+                <div class="nav-tab" data-tab="contribute">Contribute</div>
+                <div class="nav-tab" data-tab="withdraw">Withdraw</div>
+                <div class="nav-tab" data-tab="account">Account</div>
+            </div>
+
+            <!-- Customer Dashboard -->
+            <div class="tab-content" id="customer-dashboard">
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <h3 id="customer-balance">₦0</h3>
+                        <p>Available Balance</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="total-contributed">₦0</h3>
+                        <p>Total Contributed</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="total-withdrawn">₦0</h3>
+                        <p>Total Withdrawn</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="pending-contributions-count">0</h3>
+                        <p>Pending Contributions</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Recent Contributions</h3>
+                    <div class="table-responsive">
+                        <table class="table" id="customer-contributions-table">
+                            <thead>
+                                <tr>
+                                    <th>Amount</th>
+                                    <th>Type</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Filled by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Recent Withdrawals</h3>
+                    <div class="table-responsive">
+                        <table class="table" id="customer-withdrawals-table">
+                            <thead>
+                                <tr>
+                                    <th>Amount</th>
+                                    <th>Type</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Filled by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customer Contribute -->
+            <div class="tab-content hidden" id="customer-contribute">
+                <div class="card">
+                    <h3>Make a Contribution On</h3>
+                    <h4>AccountNO: 2072266858, BankName: Kuda MFB, AccountName: Kabiru Haruna</h4>
+                    <p>Select contribution type and amount</p>
+
+                    <div class="contribution-types" id="contribution-types">
+                        <!-- Filled by JavaScript -->
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contribution-amount">Amount (₦)</label>
+                        <input type="number" id="contribution-amount" class="form-control" placeholder="Enter amount">
+                        <p class="text-right" id="amount-range"></p>
+                    </div>
+
+                    <div class="file-upload">
+                        <input type="file" id="receipt-upload" class="file-upload-input" accept="image/*,.pdf">
+                        <label for="receipt-upload" class="file-upload-label">
+                            <i>📁</i>
+                            <span id="file-name">Upload payment receipt</span>
+                        </label>
+                    </div>
+
+                    <button class="btn btn-primary" id="submit-contribution-btn">Submit Contribution</button>
+                </div>
+            </div>
+
+            <!-- Customer Withdraw -->
+            <div class="tab-content hidden" id="customer-withdraw">
+                <div class="card">
+                    <h3>Request Withdrawal</h3>
+                    <p>Available Balance: <strong id="withdraw-balance">₦0</strong></p>
+
+                    <div class="withdrawal-options" id="withdrawal-options">
+                        <!-- Filled by JavaScript -->
+                    </div>
+
+                    <div class="form-group">
+                        <label for="withdrawal-amount">Amount (₦)</label>
+                        <input type="number" id="withdrawal-amount" class="form-control" placeholder="Enter amount">
+                        <p class="text-right" id="withdrawal-charge">Charge: ₦0 (0%)</p>
+                    </div>
+
+                    <div class="account-info">
+                        <div class="account-info-item">
+                            <span class="account-info-label">Bank Name:</span>
+                            <span class="account-info-value" id="withdrawal-bank-name"></span>
+                        </div>
+                        <div class="account-info-item">
+                            <span class="account-info-label">Account Number:</span>
+                            <span class="account-info-value" id="withdrawal-account-number"></span>
+                        </div>
+                        <div class="account-info-item">
+                            <span class="account-info-label">Account Name:</span>
+                            <span class="account-info-value" id="withdrawal-account-name"></span>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" id="submit-withdrawal-btn">Request Withdrawal</button>
+                </div>
+            </div>
+
+            <!-- Customer Account -->
+            <div class="tab-content hidden" id="customer-account">
+                <div class="card">
+                    <h3>Account Information</h3>
+                    <div class="account-info">
+                        <div class="account-info-item">
+                            <span class="account-info-label">Full Name:</span>
+                            <span class="account-info-value" id="account-full-name"></span>
+                        </div>
+                        <div class="account-info-item">
+                            <span class="account-info-label">Email:</span>
+                            <span class="account-info-value" id="account-email"></span>
+                        </div>
+                        <div class="account-info-item">
+                            <span class="account-info-label">Phone:</span>
+                            <span class="account-info-value" id="account-phone"></span>
+                        </div>
+                        <div class="account-info-item">
+                            <span class="account-info-label">Bank Name:</span>
+                            <span class="account-info-value" id="account-bank-name"></span>
+                        </div>
+                        <div class="account-info-item">
+                            <span class="account-info-label">Account Number:</span>
+                            <span class="account-info-value" id="account-number"></span>
+                        </div>
+                        <div class="account-info-item">
+                            <span class="account-info-label">Account Name:</span>
+                            <span class="account-info-value" id="account-name"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Update Bank Details</h3>
+                    <div class="form-group">
+                        <label for="update-bank-name">Bank Name</label>
+                        <input type="text" id="update-bank-name" class="form-control" placeholder="Enter bank name">
+                    </div>
+                    <div class="form-group">
+                        <label for="update-account-number">Account Number</label>
+                        <input type="text" id="update-account-number" class="form-control" placeholder="Enter account number">
+                    </div>
+                    <div class="form-group">
+                        <label for="update-account-name">Account Name</label>
+                        <input type="text" id="update-account-name" class="form-control" placeholder="Enter account name">
+                    </div>
+                    <button class="btn btn-primary" id="update-bank-btn">Update Bank Details</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modals -->
+        <!-- Add User Modal -->
+        <div class="modal" id="add-user-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Add New User</h3>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div class="form-group">
+                    <label for="new-user-name">Full Name</label>
+                    <input type="text" id="new-user-name" class="form-control" placeholder="Enter full name">
+                </div>
+                <div class="form-group">
+                    <label for="new-user-email">Email</label>
+                    <input type="email" id="new-user-email" class="form-control" placeholder="Enter email">
+                </div>
+                <div class="form-group">
+                    <label for="new-user-password">Password</label>
+                    <input type="password" id="new-user-password" class="form-control" placeholder="Create password">
+                </div>
+                <div class="form-group">
+                    <label for="new-user-phone">Phone Number</label>
+                    <input type="tel" id="new-user-phone" class="form-control" placeholder="Enter phone number">
+                </div>
+                <div class="form-group">
+                    <label for="new-user-role">Role</label>
+                    <select id="new-user-role" class="form-control">
+                        <option value="customer">Customer</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" id="save-user-btn">Save User</button>
+            </div>
+        </div>
+
+        <!-- Add Contribution Type Modal -->
+        <div class="modal" id="add-contribution-type-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Add Contribution Type</h3>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div class="form-group">
+                    <label for="new-contribution-type">Type</label>
+                    <select id="new-contribution-type" class="form-control">
+                        <option value="daily">Daily</option>
+                        <option value="weekly">Weekly</option>
+                        <option value="monthly">Monthly</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="new-contribution-min">Minimum Amount (₦)</label>
+                    <input type="number" id="new-contribution-min" class="form-control" placeholder="Enter minimum amount">
+                </div>
+                <div class="form-group">
+                    <label for="new-contribution-max">Maximum Amount (₦)</label>
+                    <input type="number" id="new-contribution-max" class="form-control" placeholder="Enter maximum amount">
+                </div>
+                <div class="form-group">
+                    <label class="d-flex align-center">
+                        <span style="margin-right: 10px;">Active</span>
+                        <label class="switch">
+                            <input type="checkbox" id="new-contribution-active" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </label>
+                </div>
+                <button class="btn btn-primary" id="save-contribution-type-btn">Save Type</button>
+            </div>
+        </div>
+
+        <!-- Edit Contribution Type Modal -->
+        <div class="modal" id="edit-contribution-type-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Edit Contribution Type</h3>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <input type="hidden" id="edit-contribution-id">
+                <div class="form-group">
+                    <label for="edit-contribution-type">Type</label>
+                    <input type="text" id="edit-contribution-type" class="form-control" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="edit-contribution-min">Minimum Amount (₦)</label>
+                    <input type="number" id="edit-contribution-min" class="form-control" placeholder="Enter minimum amount">
+                </div>
+                <div class="form-group">
+                    <label for="edit-contribution-max">Maximum Amount (₦)</label>
+                    <input type="number" id="edit-contribution-max" class="form-control" placeholder="Enter maximum amount">
+                </div>
+                <div class="form-group">
+                    <label class="d-flex align-center">
+                        <span style="margin-right: 10px;">Active</span>
+                        <label class="switch">
+                            <input type="checkbox" id="edit-contribution-active">
+                            <span class="slider"></span>
+                        </label>
+                    </label>
+                </div>
+                <button class="btn btn-primary" id="update-contribution-type-btn">Update Type</button>
+            </div>
+        </div>
+
+        <!-- Edit Withdrawal Charge Modal -->
+        <div class="modal" id="edit-withdrawal-charge-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Edit Withdrawal Charge</h3>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <input type="hidden" id="edit-charge-id">
+                <div class="form-group">
+                    <label for="edit-charge-type">Withdrawal Type</label>
+                    <input type="text" id="edit-charge-type" class="form-control" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="edit-charge-percentage">Charge Percentage</label>
+                    <input type="number" id="edit-charge-percentage" class="form-control" placeholder="Enter charge percentage">
+                </div>
+                <button class="btn btn-primary" id="update-charge-btn">Update Charge</button>
+            </div>
+        </div>
+
+        <!-- Contribution Details Modal -->
+        <div class="modal" id="contribution-details-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Contribution Details</h3>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div class="account-info">
+                    <div class="account-info-item">
+                        <span class="account-info-label">User:</span>
+                        <span class="account-info-value" id="contribution-user"></span>
+                    </div>
+                    <div class="account-info-item">
+                        <span class="account-info-label">Amount:</span>
+                        <span class="account-info-value" id="contribution-amount-details"></span>
+                    </div>
+                    <div class="account-info-item">
+                        <span class="account-info-label">Type:</span>
+                        <span class="account-info-value" id="contribution-type-details"></span>
+                    </div>
+                    <div class="account-info-item">
+                        <span class="account-info-label">Date:</span>
+                        <span class="account-info-value" id="contribution-date"></span>
+                    </div>
+                    <div class="account-info-item">
+                        <span class="account-info-label">Status:</span>
+                        <span class="account-info-value" id="contribution-status"></span>
+                    </div>
+                </div>
+                <div id="receipt-preview" class="text-center mt-20">
+                    <!-- Receipt image will be shown here -->
+                </div>
+                <div class="d-flex justify-between mt-20" id="contribution-actions">
+                    <button class="btn btn-success" id="approve-contribution-btn">Approve</button>
+                    <button class="btn btn-danger" id="reject-contribution-btn">Reject</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Withdrawal Details Modal -->
+        <div class="modal" id="withdrawal-details-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Withdrawal Details</h3>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div class="account-info">
+                    <div class="account-info-item">
+                        <span class="account-info-label">User:</span>
+                        <span class="account-info-value" id="withdrawal-user"></span>
+                    </div>
+                    <div class="account-info-item">
+                        <span class="account-info-label">Amount:</span>
+                        <span class="account-info-value" id="withdrawal-amount-details"></span>
+                    </div>
+                    <div class="account-info-item">
+                        <span class="account-info-label">Type:</span>
+                        <span class="account-info-value" id="withdrawal-type-details"></span>
+                    </div>
+                    <div class="account-info-item">
+                        <span class="account-info-label">Charge:</span>
+                        <span class="account-info-value" id="withdrawal-charge-details"></span>
+                    </div>
+                    <div class="account-info-item">
+                        <span class="account-info-label">Net Amount:</span>
+                        <span class="account-info-value" id="withdrawal-net-amount"></span>
+                    </div>
+                    <div class="account-info-item">
+                        <span class="account-info-label">Date:</span>
+                        <span class="account-info-value" id="withdrawal-date"></span>
+                    </div>
+                    <div class="account-info-item">
+                        <span class="account-info-label">Status:</span>
+                        <span class="account-info-value" id="withdrawal-status"></span>
+                    </div>
+                    <div class="account-info-item">
+                        <span class="account-info-label">Bank:</span>
+                        <span class="account-info-value" id="withdrawal-bank"></span>
+                    </div>
+                    <div class="account-info-item">
+                        <span class="account-info-label">Account Number:</span>
+                        <span class="account-info-value" id="withdrawal-account"></span>
+                    </div>
+                    <div class="account-info-item">
+                        <span class="account-info-label">Account Name:</span>
+                        <span class="account-info-value" id="withdrawal-account-name-details"></span>
+                    </div>
+                </div>
+                <div class="d-flex justify-between mt-20" id="withdrawal-actions">
+                    <button class="btn btn-success" id="approve-withdrawal-btn">Approve</button>
+                    <button class="btn btn-danger" id="reject-withdrawal-btn">Reject</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alert Modal -->
+        <div class="modal" id="alert-modal">
+            <div class="modal-content" style="max-width: 350px;">
+                <div class="modal-header">
+                    <h3 id="alert-title">Alert</h3>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div class="alert" id="alert-message-container">
+                    <div class="alert-icon" id="alert-icon">!</div>
+                    <p id="alert-message">This is an alert message.</p>
+                </div>
+                <button class="btn btn-primary" id="alert-ok-btn">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Database Simulation
+        const database = {
+            users: [
+                {
+                    id: 1,
+                    name: "Admin User",
+                    email: "admin@mada.com",
+                    password: "admin123",
+                    phone: "08012345678",
+                    role: "admin",
+                    status: "active",
+                    createdAt: new Date()
+                },
+                {
+                    id: 2,
+                    name: "John Doe",
+                    email: "john@example.com",
+                    password: "password123",
+                    phone: "08023456789",
+                    role: "customer",
+                    status: "active",
+                    bankName: "First Bank",
+                    accountNumber: "1234567890",
+                    accountName: "John Doe",
+                    balance: 15000,
+                    createdAt: new Date()
+                },
+                {
+                    id: 3,
+                    name: "Jane Smith",
+                    email: "jane@example.com",
+                    password: "password123",
+                    phone: "08034567890",
+                    role: "customer",
+                    status: "inactive",
+                    bankName: "GTBank",
+                    accountNumber: "0987654321",
+                    accountName: "Jane Smith",
+                    balance: 5000,
+                    createdAt: new Date()
+                }
+            ],
+            contributionTypes: [
+                { id: 1, type: "daily", minAmount: 100, maxAmount: 500, status: "active" },
+                { id: 2, type: "weekly", minAmount: 500, maxAmount: 5000, status: "active" },
+                { id: 3, type: "monthly", minAmount: 5000, maxAmount: 100000, status: "active" }
+            ],
+            withdrawalCharges: [
+                { id: 1, type: "month-end", percentage: 2 },
+                { id: 2, type: "three-weeks", percentage: 5 },
+                { id: 3, type: "two-weeks", percentage: 7 },
+                { id: 4, type: "one-week", percentage: 10 }
+            ],
+            contributions: [
+                { 
+                    id: 1, 
+                    userId: 2, 
+                    amount: 300, 
+                    type: "daily", 
+                    status: "approved", 
+                    receipt: "receipt1.jpg", 
+                    createdAt: new Date(Date.now() - 86400000 * 2) 
+                },
+                { 
+                    id: 2, 
+                    userId: 2, 
+                    amount: 1000, 
+                    type: "weekly", 
+                    status: "approved", 
+                    receipt: "receipt2.jpg", 
+                    createdAt: new Date(Date.now() - 86400000 * 5) 
+                },
+                { 
+                    id: 3, 
+                    userId: 3, 
+                    amount: 500, 
+                    type: "daily", 
+                    status: "pending", 
+                    receipt: "receipt3.jpg", 
+                    createdAt: new Date(Date.now() - 86400000) 
+                },
+                { 
+                    id: 4, 
+                    userId: 2, 
+                    amount: 5000, 
+                    type: "monthly", 
+                    status: "approved", 
+                    receipt: "receipt4.jpg", 
+                    createdAt: new Date(Date.now() - 86400000 * 10) 
+                }
+            ],
+            withdrawals: [
+                { 
+                    id: 1, 
+                    userId: 2, 
+                    amount: 5000, 
+                    type: "month-end", 
+                    charge: 100, 
+                    netAmount: 4900, 
+                    status: "approved", 
+                    createdAt: new Date(Date.now() - 86400000 * 15),
+                    bankName: "First Bank",
+                    accountNumber: "1234567890",
+                    accountName: "John Doe"
+                },
+                { 
+                    id: 2, 
+                    userId: 2, 
+                    amount: 3000, 
+                    type: "two-weeks", 
+                    charge: 210, 
+                    netAmount: 2790, 
+                    status: "approved", 
+                    createdAt: new Date(Date.now() - 86400000 * 8),
+                    bankName: "First Bank",
+                    accountNumber: "1234567890",
+                    accountName: "John Doe"
+                },
+                { 
+                    id: 3, 
+                    userId: 3, 
+                    amount: 2000, 
+                    type: "one-week", 
+                    charge: 200, 
+                    netAmount: 1800, 
+                    status: "pending", 
+                    createdAt: new Date(Date.now() - 86400000 * 2),
+                    bankName: "GTBank",
+                    accountNumber: "0987654321",
+                    accountName: "Jane Smith"
+                }
+            ],
+            nextUserId: 4,
+            nextContributionId: 5,
+            nextWithdrawalId: 4,
+            nextContributionTypeId: 4
+        };
+
+        // Session Management
+        let currentUser = null;
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is already logged in from sessionStorage
+            const storedUser = sessionStorage.getItem('madaCurrentUser');
+            if (storedUser) {
+                currentUser = JSON.parse(storedUser);
+                if (currentUser.role === 'admin') {
+                    showAdminScreen();
+                } else {
+                    showCustomerScreen();
+                }
+            }
+
+            // Initialize event listeners
+            initAuthListeners();
+            initAdminListeners();
+            initCustomerListeners();
+            initModalListeners();
+        });
+
+        // Authentication Listeners
+        function initAuthListeners() {
+            // Login/Register tab switching
+            document.getElementById('login-tab').addEventListener('click', function() {
+                document.getElementById('login-form').classList.remove('hidden');
+                document.getElementById('register-form').classList.add('hidden');
+                document.getElementById('login-tab').classList.add('active');
+                document.getElementById('register-tab').classList.remove('active');
+            });
+
+            document.getElementById('register-tab').addEventListener('click', function() {
+                document.getElementById('register-form').classList.remove('hidden');
+                document.getElementById('login-form').classList.add('hidden');
+                document.getElementById('register-tab').classList.add('active');
+                document.getElementById('login-tab').classList.remove('active');
+            });
+
+            // Login button
+            document.getElementById('login-btn').addEventListener('click', function() {
+                const email = document.getElementById('login-email').value;
+                const password = document.getElementById('login-password').value;
+
+                if (!email || !password) {
+                    showAlert('Error', 'Please enter both email and password', 'danger');
+                    return;
+                }
+
+                const user = database.users.find(u => u.email === email && u.password === password);
+                if (!user) {
+                    showAlert('Error', 'Invalid email or password', 'danger');
+                    return;
+                }
+
+                if (user.status !== 'active') {
+                    showAlert('Account Inactive', 'Your account is not active. Please contact admin.', 'danger');
+                    return;
+                }
+
+                currentUser = user;
+                sessionStorage.setItem('madaCurrentUser', JSON.stringify(user));
+
+                if (user.role === 'admin') {
+                    showAdminScreen();
+                } else {
+                    showCustomerScreen();
+                }
+            });
+
+            // Register button
+            document.getElementById('register-btn').addEventListener('click', function() {
+                const name = document.getElementById('register-name').value;
+                const email = document.getElementById('register-email').value;
+                const password = document.getElementById('register-password').value;
+                const phone = document.getElementById('register-phone').value;
+                const bank = document.getElementById('register-bank').value;
+                const account = document.getElementById('register-account').value;
+                const accountName = document.getElementById('register-account-name').value;
+
+                if (!name || !email || !password || !phone || !bank || !account || !accountName) {
+                    showAlert('Error', 'Please fill all fields', 'danger');
+                    return;
+                }
+
+                if (database.users.some(u => u.email === email)) {
+                    showAlert('Error', 'Email already registered', 'danger');
+                    return;
+                }
+
+                const newUser = {
+                    id: database.nextUserId++,
+                    name,
+                    email,
+                    password,
+                    phone,
+                    role: 'customer',
+                    status: 'active',
+                    bankName: bank,
+                    accountNumber: account,
+                    accountName,
+                    balance: 0,
+                    createdAt: new Date()
+                };
+
+                database.users.push(newUser);
+                showAlert('Success', 'Registration successful. You can now login.', 'success');
+                
+                // Switch to login tab
+                document.getElementById('login-tab').click();
+                document.getElementById('login-email').value = email;
+                document.getElementById('login-password').value = '';
+            });
+        }
+
+        // Admin Listeners
+        function initAdminListeners() {
+            // Logout
+            document.getElementById('admin-logout').addEventListener('click', logout);
+
+            // Tab switching
+            document.querySelectorAll('#admin-screen .nav-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    document.querySelectorAll('#admin-screen .nav-tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    document.querySelectorAll('#admin-screen .tab-content').forEach(content => {
+                        content.classList.add('hidden');
+                    });
+                    
+                    document.getElementById(`admin-${this.dataset.tab}`).classList.remove('hidden');
+                });
+            });
+
+            // Add User button
+            document.getElementById('add-user-btn').addEventListener('click', function() {
+                document.getElementById('add-user-modal').classList.add('active');
+            });
+
+            // Save User button
+            document.getElementById('save-user-btn').addEventListener('click', function() {
+                const name = document.getElementById('new-user-name').value;
+                const email = document.getElementById('new-user-email').value;
+                const password = document.getElementById('new-user-password').value;
+                const phone = document.getElementById('new-user-phone').value;
+                const role = document.getElementById('new-user-role').value;
+
+                if (!name || !email || !password || !phone) {
+                    showAlert('Error', 'Please fill all fields', 'danger');
+                    return;
+                }
+
+                if (database.users.some(u => u.email === email)) {
+                    showAlert('Error', 'Email already registered', 'danger');
+                    return;
+                }
+
+                const newUser = {
+                    id: database.nextUserId++,
+                    name,
+                    email,
+                    password,
+                    phone,
+                    role,
+                    status: 'active',
+                    balance: 0,
+                    createdAt: new Date()
+                };
+
+                if (role === 'customer') {
+                    newUser.bankName = '';
+                    newUser.accountNumber = '';
+                    newUser.accountName = '';
+                }
+
+                database.users.push(newUser);
+                showAlert('Success', 'User added successfully', 'success');
+                renderUsersTable();
+                document.getElementById('add-user-modal').classList.remove('active');
+                clearAddUserForm();
+            });
+
+            // Add Contribution Type button
+            document.getElementById('add-contribution-type-btn').addEventListener('click', function() {
+                document.getElementById('add-contribution-type-modal').classList.add('active');
+            });
+
+            // Save Contribution Type button
+            document.getElementById('save-contribution-type-btn').addEventListener('click', function() {
+                const type = document.getElementById('new-contribution-type').value;
+                const minAmount = parseInt(document.getElementById('new-contribution-min').value);
+                const maxAmount = parseInt(document.getElementById('new-contribution-max').value);
+                const active = document.getElementById('new-contribution-active').checked;
+
+                if (!minAmount || !maxAmount) {
+                    showAlert('Error', 'Please enter both minimum and maximum amounts', 'danger');
+                    return;
+                }
+
+                if (minAmount >= maxAmount) {
+                    showAlert('Error', 'Maximum amount must be greater than minimum amount', 'danger');
+                    return;
+                }
+
+                const newType = {
+                    id: database.nextContributionTypeId++,
+                    type,
+                    minAmount,
+                    maxAmount,
+                    status: active ? 'active' : 'inactive'
+                };
+
+                database.contributionTypes.push(newType);
+                showAlert('Success', 'Contribution type added successfully', 'success');
+                renderContributionTypesTable();
+                document.getElementById('add-contribution-type-modal').classList.remove('active');
+                clearAddContributionTypeForm();
+            });
+
+            // Edit Contribution Type button
+            document.getElementById('update-contribution-type-btn').addEventListener('click', function() {
+                const id = parseInt(document.getElementById('edit-contribution-id').value);
+                const minAmount = parseInt(document.getElementById('edit-contribution-min').value);
+                const maxAmount = parseInt(document.getElementById('edit-contribution-max').value);
+                const active = document.getElementById('edit-contribution-active').checked;
+
+                if (!minAmount || !maxAmount) {
+                    showAlert('Error', 'Please enter both minimum and maximum amounts', 'danger');
+                    return;
+                }
+
+                if (minAmount >= maxAmount) {
+                    showAlert('Error', 'Maximum amount must be greater than minimum amount', 'danger');
+                    return;
+                }
+
+                const typeIndex = database.contributionTypes.findIndex(t => t.id === id);
+                if (typeIndex !== -1) {
+                    database.contributionTypes[typeIndex].minAmount = minAmount;
+                    database.contributionTypes[typeIndex].maxAmount = maxAmount;
+                    database.contributionTypes[typeIndex].status = active ? 'active' : 'inactive';
+                    
+                    showAlert('Success', 'Contribution type updated successfully', 'success');
+                    renderContributionTypesTable();
+                    document.getElementById('edit-contribution-type-modal').classList.remove('active');
+                }
+            });
+
+            // Update Withdrawal Charge button
+            document.getElementById('update-charge-btn').addEventListener('click', function() {
+                const id = parseInt(document.getElementById('edit-charge-id').value);
+                const percentage = parseInt(document.getElementById('edit-charge-percentage').value);
+
+                if (!percentage || percentage < 0 || percentage > 100) {
+                    showAlert('Error', 'Please enter a valid percentage (0-100)', 'danger');
+                    return;
+                }
+
+                const chargeIndex = database.withdrawalCharges.findIndex(c => c.id === id);
+                if (chargeIndex !== -1) {
+                    database.withdrawalCharges[chargeIndex].percentage = percentage;
+                    
+                    showAlert('Success', 'Withdrawal charge updated successfully', 'success');
+                    renderWithdrawalChargesTable();
+                    document.getElementById('edit-withdrawal-charge-modal').classList.remove('active');
+                }
+            });
+
+            // Approve Contribution button
+            document.getElementById('approve-contribution-btn').addEventListener('click', function() {
+                const contributionId = parseInt(document.getElementById('contribution-details-modal').dataset.id);
+                const contribution = database.contributions.find(c => c.id === contributionId);
+                
+                if (contribution) {
+                    contribution.status = 'approved';
+                    
+                    // Update user balance
+                    const user = database.users.find(u => u.id === contribution.userId);
+                    if (user) {
+                        user.balance += contribution.amount;
+                    }
+                    
+                    showAlert('Success', 'Contribution approved successfully', 'success');
+                    renderAdminDashboard();
+                    renderPendingContributionsTable();
+                    document.getElementById('contribution-details-modal').classList.remove('active');
+                }
+            });
+
+            // Reject Contribution button
+            document.getElementById('reject-contribution-btn').addEventListener('click', function() {
+                const contributionId = parseInt(document.getElementById('contribution-details-modal').dataset.id);
+                const contribution = database.contributions.find(c => c.id === contributionId);
+                
+                if (contribution) {
+                    contribution.status = 'rejected';
+                    showAlert('Success', 'Contribution rejected', 'success');
+                    renderPendingContributionsTable();
+                    document.getElementById('contribution-details-modal').classList.remove('active');
+                }
+            });
+
+            // Approve Withdrawal button
+            document.getElementById('approve-withdrawal-btn').addEventListener('click', function() {
+                const withdrawalId = parseInt(document.getElementById('withdrawal-details-modal').dataset.id);
+                const withdrawal = database.withdrawals.find(w => w.id === withdrawalId);
+                
+                if (withdrawal) {
+                    withdrawal.status = 'approved';
+                    
+                    // Deduct from user balance
+                    const user = database.users.find(u => u.id === withdrawal.userId);
+                    if (user) {
+                        user.balance -= withdrawal.amount;
+                    }
+                    
+                    showAlert('Success', 'Withdrawal approved successfully', 'success');
+                    renderAdminDashboard();
+                    renderPendingWithdrawalsTable();
+                    document.getElementById('withdrawal-details-modal').classList.remove('active');
+                }
+            });
+
+            // Reject Withdrawal button
+            document.getElementById('reject-withdrawal-btn').addEventListener('click', function() {
+                const withdrawalId = parseInt(document.getElementById('withdrawal-details-modal').dataset.id);
+                const withdrawal = database.withdrawals.find(w => w.id === withdrawalId);
+                
+                if (withdrawal) {
+                    withdrawal.status = 'rejected';
+                    showAlert('Success', 'Withdrawal rejected', 'success');
+                    renderPendingWithdrawalsTable();
+                    document.getElementById('withdrawal-details-modal').classList.remove('active');
+                }
+            });
+        }
+
+        // Customer Listeners
+        function initCustomerListeners() {
+            // Logout
+            document.getElementById('customer-logout').addEventListener('click', logout);
+
+            // Tab switching
+            document.querySelectorAll('#customer-screen .nav-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    document.querySelectorAll('#customer-screen .nav-tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    document.querySelectorAll('#customer-screen .tab-content').forEach(content => {
+                        content.classList.add('hidden');
+                    });
+                    
+                    document.getElementById(`customer-${this.dataset.tab}`).classList.remove('hidden');
+                    
+                    // Refresh specific tabs when clicked
+                    if (this.dataset.tab === 'contribute') {
+                        renderContributionTypes();
+                    } else if (this.dataset.tab === 'withdraw') {
+                        renderWithdrawalOptions();
+                    }
+                });
+            });
+
+            // Contribution type selection
+            document.getElementById('contribution-types').addEventListener('click', function(e) {
+                if (e.target.closest('.contribution-type')) {
+                    const typeElement = e.target.closest('.contribution-type');
+                    document.querySelectorAll('.contribution-type').forEach(t => t.classList.remove('active'));
+                    typeElement.classList.add('active');
+                    
+                    const type = typeElement.dataset.type;
+                    const contributionType = database.contributionTypes.find(t => t.type === type);
+                    
+                    document.getElementById('amount-range').textContent = 
+                        `Range: ₦${contributionType.minAmount.toLocaleString()} - ₦${contributionType.maxAmount.toLocaleString()}`;
+                    
+                    document.getElementById('contribution-amount').min = contributionType.minAmount;
+                    document.getElementById('contribution-amount').max = contributionType.maxAmount;
+                    document.getElementById('contribution-amount').value = '';
+                }
+            });
+
+            // File upload
+            document.getElementById('receipt-upload').addEventListener('change', function(e) {
+                const fileName = e.target.files[0] ? e.target.files[0].name : 'Upload payment receipt';
+                document.getElementById('file-name').textContent = fileName;
+            });
+
+            // Submit Contribution button
+            document.getElementById('submit-contribution-btn').addEventListener('click', function() {
+                const selectedType = document.querySelector('.contribution-type.active');
+                if (!selectedType) {
+                    showAlert('Error', 'Please select a contribution type', 'danger');
+                    return;
+                }
+                
+                const type = selectedType.dataset.type;
+                const amount = parseInt(document.getElementById('contribution-amount').value);
+                const fileInput = document.getElementById('receipt-upload');
+                
+                if (!amount) {
+                    showAlert('Error', 'Please enter an amount', 'danger');
+                    return;
+                }
+                
+                const contributionType = database.contributionTypes.find(t => t.type === type);
+                if (amount < contributionType.minAmount || amount > contributionType.maxAmount) {
+                    showAlert('Error', `Amount must be between ₦${contributionType.minAmount.toLocaleString()} and ₦${contributionType.maxAmount.toLocaleString()}`, 'danger');
+                    return;
+                }
+                
+                if (!fileInput.files[0]) {
+                    showAlert('Error', 'Please upload a payment receipt', 'danger');
+                    return;
+                }
+                
+                // In a real app, you would upload the file to a server
+                const receiptFile = fileInput.files[0];
+                const receiptFileName = `receipt_${currentUser.id}_${Date.now()}.${receiptFile.name.split('.').pop()}`;
+                
+                const newContribution = {
+                    id: database.nextContributionId++,
+                    userId: currentUser.id,
+                    amount,
+                    type,
+                    status: 'pending',
+                    receipt: receiptFileName,
+                    createdAt: new Date()
+                };
+                
+                database.contributions.push(newContribution);
+                showAlert('Success', 'Contribution submitted for approval', 'success');
+                
+                // Reset form
+                document.querySelector('.contribution-type.active').classList.remove('active');
+                document.getElementById('contribution-amount').value = '';
+                document.getElementById('file-name').textContent = 'Upload payment receipt';
+                fileInput.value = '';
+                
+                // Refresh dashboard
+                renderCustomerDashboard();
+            });
+
+            // Withdrawal option selection
+            document.getElementById('withdrawal-options').addEventListener('click', function(e) {
+                if (e.target.closest('.withdrawal-option')) {
+                    const optionElement = e.target.closest('.withdrawal-option');
+                    document.querySelectorAll('.withdrawal-option').forEach(o => o.classList.remove('active'));
+                    optionElement.classList.add('active');
+                    
+                    const type = optionElement.dataset.type;
+                    const charge = database.withdrawalCharges.find(c => c.type === type);
+                    
+                    document.getElementById('withdrawal-amount').value = '';
+                    document.getElementById('withdrawal-charge').textContent = `Charge: ${charge.percentage}%`;
+                }
+            });
+
+            // Withdrawal amount input
+            document.getElementById('withdrawal-amount').addEventListener('input', function() {
+                const selectedOption = document.querySelector('.withdrawal-option.active');
+                if (!selectedOption) return;
+                
+                const type = selectedOption.dataset.type;
+                const charge = database.withdrawalCharges.find(c => c.type === type);
+                const amount = parseInt(this.value) || 0;
+                
+                const chargeAmount = Math.floor(amount * charge.percentage / 100);
+                document.getElementById('withdrawal-charge').textContent = 
+                    `Charge: ₦${chargeAmount.toLocaleString()} (${charge.percentage}%)`;
+            });
+
+            // Submit Withdrawal button
+            document.getElementById('submit-withdrawal-btn').addEventListener('click', function() {
+                const selectedOption = document.querySelector('.withdrawal-option.active');
+                if (!selectedOption) {
+                    showAlert('Error', 'Please select a withdrawal option', 'danger');
+                    return;
+                }
+                
+                const type = selectedOption.dataset.type;
+                const amount = parseInt(document.getElementById('withdrawal-amount').value);
+                const charge = database.withdrawalCharges.find(c => c.type === type);
+                
+                if (!amount) {
+                    showAlert('Error', 'Please enter an amount', 'danger');
+                    return;
+                }
+                
+                if (amount > currentUser.balance) {
+                    showAlert('Error', 'Insufficient balance', 'danger');
+                    return;
+                }
+                
+                const chargeAmount = Math.floor(amount * charge.percentage / 100);
+                const netAmount = amount - chargeAmount;
+                
+                const newWithdrawal = {
+                    id: database.nextWithdrawalId++,
+                    userId: currentUser.id,
+                    amount,
+                    type,
+                    charge: chargeAmount,
+                    netAmount,
+                    status: 'pending',
+                    createdAt: new Date(),
+                    bankName: currentUser.bankName,
+                    accountNumber: currentUser.accountNumber,
+                    accountName: currentUser.accountName
+                };
+                
+                database.withdrawals.push(newWithdrawal);
+                showAlert('Success', 'Withdrawal request submitted', 'success');
+                
+                // Reset form
+                document.querySelector('.withdrawal-option.active').classList.remove('active');
+                document.getElementById('withdrawal-amount').value = '';
+                document.getElementById('withdrawal-charge').textContent = 'Charge: ₦0 (0%)';
+                
+                // Refresh dashboard
+                renderCustomerDashboard();
+            });
+
+            // Update Bank Details button
+            document.getElementById('update-bank-btn').addEventListener('click', function() {
+                const bankName = document.getElementById('update-bank-name').value;
+                const accountNumber = document.getElementById('update-account-number').value;
+                const accountName = document.getElementById('update-account-name').value;
+                
+                if (!bankName || !accountNumber || !accountName) {
+                    showAlert('Error', 'Please fill all fields', 'danger');
+                    return;
+                }
+                
+                currentUser.bankName = bankName;
+                currentUser.accountNumber = accountNumber;
+                currentUser.accountName = accountName;
+                
+                // Update in database
+                const userIndex = database.users.findIndex(u => u.id === currentUser.id);
+                if (userIndex !== -1) {
+                    database.users[userIndex].bankName = bankName;
+                    database.users[userIndex].accountNumber = accountNumber;
+                    database.users[userIndex].accountName = accountName;
+                }
+                
+                showAlert('Success', 'Bank details updated successfully', 'success');
+                renderAccountInfo();
+            });
+        }
+
+        // Modal Listeners
+        function initModalListeners() {
+            // Close modals when clicking X button
+            document.querySelectorAll('.modal-close').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    this.closest('.modal').classList.remove('active');
+                });
+            });
+
+            // Close modals when clicking outside
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        this.classList.remove('active');
+                    }
+                });
+            });
+
+            // Alert OK button
+            document.getElementById('alert-ok-btn').addEventListener('click', function() {
+                document.getElementById('alert-modal').classList.remove('active');
+            });
+        }
+
+        // Show Admin Screen
+        function showAdminScreen() {
+            document.getElementById('auth-screen').classList.add('hidden');
+            document.getElementById('customer-screen').classList.add('hidden');
+            document.getElementById('admin-screen').classList.remove('hidden');
+            
+            document.getElementById('admin-name').textContent = currentUser.name;
+            renderAdminDashboard();
+        }
+
+        // Show Customer Screen
+        function showCustomerScreen() {
+            document.getElementById('auth-screen').classList.add('hidden');
+            document.getElementById('admin-screen').classList.add('hidden');
+            document.getElementById('customer-screen').classList.remove('hidden');
+            
+            document.getElementById('customer-name').textContent = currentUser.name;
+            renderCustomerDashboard();
+            renderAccountInfo();
+        }
+
+        // Logout
+        function logout() {
+            currentUser = null;
+            sessionStorage.removeItem('madaCurrentUser');
+            
+            document.getElementById('auth-screen').classList.remove('hidden');
+            document.getElementById('admin-screen').classList.add('hidden');
+            document.getElementById('customer-screen').classList.add('hidden');
+            
+            // Clear login form
+            document.getElementById('login-email').value = '';
+            document.getElementById('login-password').value = '';
+            
+            // Switch to login tab
+            document.getElementById('login-tab').click();
+        }
+
+        // Render Admin Dashboard
+        function renderAdminDashboard() {
+            // Calculate stats
+            const totalUsers = database.users.filter(u => u.role === 'customer').length;
+            const activeUsers = database.users.filter(u => u.role === 'customer' && u.status === 'active').length;
+            
+            const totalContributions = database.contributions
+                .filter(c => c.status === 'approved')
+                .reduce((sum, c) => sum + c.amount, 0);
+                
+            const pendingContributions = database.contributions
+                .filter(c => c.status === 'pending').length;
+                
+            const pendingWithdrawals = database.withdrawals
+                .filter(w => w.status === 'pending').length;
+                
+            const totalWithdrawals = database.withdrawals
+                .filter(w => w.status === 'approved')
+                .reduce((sum, w) => sum + w.amount, 0);
+            
+            // Update stats
+            document.getElementById('total-users').textContent = totalUsers;
+            document.getElementById('active-users').textContent = activeUsers;
+            document.getElementById('total-contributions').textContent = `₦${totalContributions.toLocaleString()}`;
+            document.getElementById('pending-contributions').textContent = pendingContributions;
+            document.getElementById('pending-withdrawals').textContent = pendingWithdrawals;
+            document.getElementById('total-withdrawals').textContent = `₦${totalWithdrawals.toLocaleString()}`;
+            
+            // Recent contributions
+            const recentContributions = [...database.contributions]
+                .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+                .slice(0, 5);
+                
+            const contributionsTable = document.getElementById('recent-contributions-table').querySelector('tbody');
+            contributionsTable.innerHTML = '';
+            
+            recentContributions.forEach(contribution => {
+                const user = database.users.find(u => u.id === contribution.userId);
+                const row = document.createElement('tr');
+                
+                row.innerHTML = `
+                    <td>${user ? user.name : 'Unknown'}</td>
+                    <td>₦${contribution.amount.toLocaleString()}</td>
+                    <td>${contribution.type.charAt(0).toUpperCase() + contribution.type.slice(1)}</td>
+                    <td><span class="badge ${getStatusBadgeClass(contribution.status)}">${contribution.status.charAt(0).toUpperCase() + contribution.status.slice(1)}</span></td>
+                `;
+                
+                row.addEventListener('click', () => showContributionDetails(contribution.id));
+                contributionsTable.appendChild(row);
+            });
+            
+            // Recent withdrawals
+            const recentWithdrawals = [...database.withdrawals]
+                .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+                .slice(0, 5);
+                
+            const withdrawalsTable = document.getElementById('recent-withdrawals-table').querySelector('tbody');
+            withdrawalsTable.innerHTML = '';
+            
+            recentWithdrawals.forEach(withdrawal => {
+                const user = database.users.find(u => u.id === withdrawal.userId);
+                const row = document.createElement('tr');
+                
+                row.innerHTML = `
+                    <td>${user ? user.name : 'Unknown'}</td>
+                    <td>₦${withdrawal.amount.toLocaleString()}</td>
+                    <td>${withdrawal.type.charAt(0).toUpperCase() + withdrawal.type.slice(1)}</td>
+                    <td><span class="badge ${getStatusBadgeClass(withdrawal.status)}">${withdrawal.status.charAt(0).toUpperCase() + withdrawal.status.slice(1)}</span></td>
+                `;
+                
+                row.addEventListener('click', () => showWithdrawalDetails(withdrawal.id));
+                withdrawalsTable.appendChild(row);
+            });
+            
+            // Render other admin tables
+            renderUsersTable();
+            renderPendingContributionsTable();
+            renderContributionTypesTable();
+            renderPendingWithdrawalsTable();
+            renderWithdrawalChargesTable();
+        }
+
+        // Render Users Table
+        function renderUsersTable() {
+            const usersTable = document.getElementById('users-table').querySelector('tbody');
+            usersTable.innerHTML = '';
+            
+            database.users
+                .filter(u => u.role === 'customer')
+                .forEach(user => {
+                    const row = document.createElement('tr');
+                    
+                    row.innerHTML = `
+                        <td>${user.name}</td>
+                        <td>${user.email}</td>
+                        <td><span class="badge ${user.status === 'active' ? 'badge-success' : 'badge-danger'}">${user.status.charAt(0).toUpperCase() + user.status.slice(1)}</span></td>
+                        <td class="d-flex">
+                            <button class="btn btn-sm ${user.status === 'active' ? 'btn-danger' : 'btn-success'}" data-id="${user.id}" data-action="toggle-status">
+                                ${user.status === 'active' ? 'Deactivate' : 'Activate'}
+                            </button>
+                        </td>
+                    `;
+                    
+                    usersTable.appendChild(row);
+                });
+                
+            // Add event listeners to action buttons
+            document.querySelectorAll('[data-action="toggle-status"]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const userId = parseInt(this.dataset.id);
+                    const user = database.users.find(u => u.id === userId);
+                    
+                    if (user) {
+                        user.status = user.status === 'active' ? 'inactive' : 'active';
+                        renderUsersTable();
+                        renderAdminDashboard();
+                        showAlert('Success', `User ${user.status === 'active' ? 'activated' : 'deactivated'} successfully`, 'success');
+                    }
+                });
+            });
+        }
+
+        // Render Pending Contributions Table
+        function renderPendingContributionsTable() {
+            const table = document.getElementById('pending-contributions-table').querySelector('tbody');
+            table.innerHTML = '';
+            
+            database.contributions
+                .filter(c => c.status === 'pending')
+                .forEach(contribution => {
+                    const user = database.users.find(u => u.id === contribution.userId);
+                    const row = document.createElement('tr');
+                    
+                    row.innerHTML = `
+                        <td>${user ? user.name : 'Unknown'}</td>
+                        <td>₦${contribution.amount.toLocaleString()}</td>
+                        <td>${contribution.type.charAt(0).toUpperCase() + contribution.type.slice(1)}</td>
+                        <td>${formatDate(contribution.createdAt)}</td>
+                        <td><button class="btn btn-sm btn-info" data-id="${contribution.id}">View</button></td>
+                    `;
+                    
+                    row.querySelector('button').addEventListener('click', () => {
+                        showContributionDetails(contribution.id);
+                    });
+                    
+                    table.appendChild(row);
+                });
+        }
+
+        // Render Contribution Types Table
+        function renderContributionTypesTable() {
+            const table = document.getElementById('contribution-types-table').querySelector('tbody');
+            table.innerHTML = '';
+            
+            database.contributionTypes.forEach(type => {
+                const row = document.createElement('tr');
+                
+                row.innerHTML = `
+                    <td>${type.type.charAt(0).toUpperCase() + type.type.slice(1)}</td>
+                    <td>₦${type.minAmount.toLocaleString()}</td>
+                    <td>₦${type.maxAmount.toLocaleString()}</td>
+                    <td><span class="badge ${type.status === 'active' ? 'badge-success' : 'badge-danger'}">${type.status.charAt(0).toUpperCase() + type.status.slice(1)}</span></td>
+                    <td>
+                        <button class="btn btn-sm btn-info" data-id="${type.id}" data-action="edit-type">Edit</button>
+                    </td>
+                `;
+                
+                table.appendChild(row);
+            });
+            
+            // Add event listeners to edit buttons
+            document.querySelectorAll('[data-action="edit-type"]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const typeId = parseInt(this.dataset.id);
+                    const type = database.contributionTypes.find(t => t.id === typeId);
+                    
+                    if (type) {
+                        document.getElementById('edit-contribution-id').value = type.id;
+                        document.getElementById('edit-contribution-type').value = type.type.charAt(0).toUpperCase() + type.type.slice(1);
+                        document.getElementById('edit-contribution-min').value = type.minAmount;
+                        document.getElementById('edit-contribution-max').value = type.maxAmount;
+                        document.getElementById('edit-contribution-active').checked = type.status === 'active';
+                        
+                        document.getElementById('edit-contribution-type-modal').classList.add('active');
+                    }
+                });
+            });
+        }
+
+        // Render Pending Withdrawals Table
+        function renderPendingWithdrawalsTable() {
+            const table = document.getElementById('pending-withdrawals-table').querySelector('tbody');
+            table.innerHTML = '';
+            
+            database.withdrawals
+                .filter(w => w.status === 'pending')
+                .forEach(withdrawal => {
+                    const user = database.users.find(u => u.id === withdrawal.userId);
+                    const row = document.createElement('tr');
+                    
+                    row.innerHTML = `
+                        <td>${user ? user.name : 'Unknown'}</td>
+                        <td>₦${withdrawal.amount.toLocaleString()}</td>
+                        <td>${withdrawal.type.charAt(0).toUpperCase() + withdrawal.type.slice(1)}</td>
+                        <td>${formatDate(withdrawal.createdAt)}</td>
+                        <td><button class="btn btn-sm btn-info" data-id="${withdrawal.id}">View</button></td>
+                    `;
+                    
+                    row.querySelector('button').addEventListener('click', () => {
+                        showWithdrawalDetails(withdrawal.id);
+                    });
+                    
+                    table.appendChild(row);
+                });
+        }
+
+        // Render Withdrawal Charges Table
+        function renderWithdrawalChargesTable() {
+            const table = document.getElementById('withdrawal-charges-table').querySelector('tbody');
+            table.innerHTML = '';
+            
+            database.withdrawalCharges.forEach(charge => {
+                const row = document.createElement('tr');
+                
+                row.innerHTML = `
+                    <td>${charge.type.charAt(0).toUpperCase() + charge.type.split('-').join(' ')}</td>
+                    <td>${charge.percentage}%</td>
+                    <td>
+                        <button class="btn btn-sm btn-info" data-id="${charge.id}" data-action="edit-charge">Edit</button>
+                    </td>
+                `;
+                
+                table.appendChild(row);
+            });
+            
+            // Add event listeners to edit buttons
+            document.querySelectorAll('[data-action="edit-charge"]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const chargeId = parseInt(this.dataset.id);
+                    const charge = database.withdrawalCharges.find(c => c.id === chargeId);
+                    
+                    if (charge) {
+                        document.getElementById('edit-charge-id').value = charge.id;
+                        document.getElementById('edit-charge-type').value = charge.type.charAt(0).toUpperCase() + charge.type.split('-').join(' ');
+                        document.getElementById('edit-charge-percentage').value = charge.percentage;
+                        
+                        document.getElementById('edit-withdrawal-charge-modal').classList.add('active');
+                    }
+                });
+            });
+        }
+
+        // Render Customer Dashboard
+        function renderCustomerDashboard() {
+            // Calculate stats
+            const balance = currentUser.balance;
+            const totalContributed = database.contributions
+                .filter(c => c.userId === currentUser.id && c.status === 'approved')
+                .reduce((sum, c) => sum + c.amount, 0);
+                
+            const totalWithdrawn = database.withdrawals
+                .filter(w => w.userId === currentUser.id && w.status === 'approved')
+                .reduce((sum, w) => sum + w.amount, 0);
+                
+            const pendingContributions = database.contributions
+                .filter(c => c.userId === currentUser.id && c.status === 'pending').length;
+            
+            // Update stats
+            document.getElementById('customer-balance').textContent = `₦${balance.toLocaleString()}`;
+            document.getElementById('total-contributed').textContent = `₦${totalContributed.toLocaleString()}`;
+            document.getElementById('total-withdrawn').textContent = `₦${totalWithdrawn.toLocaleString()}`;
+            document.getElementById('pending-contributions-count').textContent = pendingContributions;
+            document.getElementById('withdraw-balance').textContent = `₦${balance.toLocaleString()}`;
+            
+            // Recent contributions
+            const customerContributions = database.contributions
+                .filter(c => c.userId === currentUser.id)
+                .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+                .slice(0, 5);
+                
+            const contributionsTable = document.getElementById('customer-contributions-table').querySelector('tbody');
+            contributionsTable.innerHTML = '';
+            
+            customerContributions.forEach(contribution => {
+                const row = document.createElement('tr');
+                
+                row.innerHTML = `
+                    <td>₦${contribution.amount.toLocaleString()}</td>
+                    <td>${contribution.type.charAt(0).toUpperCase() + contribution.type.slice(1)}</td>
+                    <td>${formatDate(contribution.createdAt)}</td>
+                    <td><span class="badge ${getStatusBadgeClass(contribution.status)}">${contribution.status.charAt(0).toUpperCase() + contribution.status.slice(1)}</span></td>
+                `;
+                
+                contributionsTable.appendChild(row);
+            });
+            
+            // Recent withdrawals
+            const customerWithdrawals = database.withdrawals
+                .filter(w => w.userId === currentUser.id)
+                .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+                .slice(0, 5);
+                
+            const withdrawalsTable = document.getElementById('customer-withdrawals-table').querySelector('tbody');
+            withdrawalsTable.innerHTML = '';
+            
+            customerWithdrawals.forEach(withdrawal => {
+                const row = document.createElement('tr');
+                
+                row.innerHTML = `
+                    <td>₦${withdrawal.amount.toLocaleString()}</td>
+                    <td>${withdrawal.type.charAt(0).toUpperCase() + withdrawal.type.split('-').join(' ')}</td>
+                    <td>${formatDate(withdrawal.createdAt)}</td>
+                    <td><span class="badge ${getStatusBadgeClass(withdrawal.status)}">${withdrawal.status.charAt(0).toUpperCase() + withdrawal.status.slice(1)}</span></td>
+                `;
+                
+                withdrawalsTable.appendChild(row);
+            });
+        }
+
+        // Render Contribution Types for Customer
+        function renderContributionTypes() {
+            const container = document.getElementById('contribution-types');
+            container.innerHTML = '';
+            
+            database.contributionTypes.forEach(type => {
+                if (type.status === 'active') {
+                    const typeElement = document.createElement('div');
+                    typeElement.className = 'contribution-type';
+                    typeElement.dataset.type = type.type;
+                    
+                    typeElement.innerHTML = `
+                        <h4>${type.type.charAt(0).toUpperCase() + type.type.slice(1)}</h4>
+                        <p>₦${type.minAmount.toLocaleString()} - ₦${type.maxAmount.toLocaleString()}</p>
+                    `;
+                    
+                    container.appendChild(typeElement);
+                }
+            });
+            
+            // Reset amount range display
+            document.getElementById('amount-range').textContent = '';
+        }
+
+        // Render Withdrawal Options for Customer
+        function renderWithdrawalOptions() {
+            const container = document.getElementById('withdrawal-options');
+            container.innerHTML = '';
+            
+            database.withdrawalCharges.forEach(charge => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'withdrawal-option';
+                optionElement.dataset.type = charge.type;
+                
+                let typeName = charge.type.charAt(0).toUpperCase() + charge.type.split('-').join(' ');
+                
+                optionElement.innerHTML = `
+                    <h4>${typeName}</h4>
+                    <p>Charge: ${charge.percentage}%</p>
+                `;
+                
+                container.appendChild(optionElement);
+            });
+            
+            // Reset charge display
+            document.getElementById('withdrawal-charge').textContent = 'Charge: ₦0 (0%)';
+            
+            // Update bank details
+            document.getElementById('withdrawal-bank-name').textContent = currentUser.bankName;
+            document.getElementById('withdrawal-account-number').textContent = currentUser.accountNumber;
+            document.getElementById('withdrawal-account-name').textContent = currentUser.accountName;
+        }
+
+        // Render Account Info for Customer
+        function renderAccountInfo() {
+            document.getElementById('account-full-name').textContent = currentUser.name;
+            document.getElementById('account-email').textContent = currentUser.email;
+            document.getElementById('account-phone').textContent = currentUser.phone;
+            document.getElementById('account-bank-name').textContent = currentUser.bankName;
+            document.getElementById('account-number').textContent = currentUser.accountNumber;
+            document.getElementById('account-name').textContent = currentUser.accountName;
+            
+            // Pre-fill update form
+            document.getElementById('update-bank-name').value = currentUser.bankName;
+            document.getElementById('update-account-number').value = currentUser.accountNumber;
+            document.getElementById('update-account-name').value = currentUser.accountName;
+        }
+
+        // Show Contribution Details Modal
+        function showContributionDetails(contributionId) {
+            const contribution = database.contributions.find(c => c.id === contributionId);
+            if (!contribution) return;
+            
+            const user = database.users.find(u => u.id === contribution.userId);
+            
+            document.getElementById('contribution-user').textContent = user ? user.name : 'Unknown';
+            document.getElementById('contribution-amount-details').textContent = `₦${contribution.amount.toLocaleString()}`;
+            document.getElementById('contribution-type-details').textContent = contribution.type.charAt(0).toUpperCase() + contribution.type.slice(1);
+            document.getElementById('contribution-date').textContent = formatDate(contribution.createdAt);
+            document.getElementById('contribution-status').innerHTML = 
+                `<span class="badge ${getStatusBadgeClass(contribution.status)}">${contribution.status.charAt(0).toUpperCase() + contribution.status.slice(1)}</span>`;
+            
+            // Show receipt (simulated)
+            const receiptPreview = document.getElementById('receipt-preview');
+            receiptPreview.innerHTML = `
+                <p>Receipt: ${contribution.receipt}</p>
+                <img src="https://via.placeholder.com/300x200?text=Receipt+Preview" alt="Receipt Preview" style="max-width: 100%; border-radius: 8px;">
+            `;
+            
+            // Show/hide actions based on status
+            const actionsDiv = document.getElementById('contribution-actions');
+            if (contribution.status === 'pending') {
+                actionsDiv.classList.remove('hidden');
+            } else {
+                actionsDiv.classList.add('hidden');
+            }
+            
+            // Set modal ID for action buttons
+            document.getElementById('contribution-details-modal').dataset.id = contributionId;
+            document.getElementById('contribution-details-modal').classList.add('active');
+        }
+
+        // Show Withdrawal Details Modal
+        function showWithdrawalDetails(withdrawalId) {
+            const withdrawal = database.withdrawals.find(w => w.id === withdrawalId);
+            if (!withdrawal) return;
+            
+            const user = database.users.find(u => u.id === withdrawal.userId);
+            
+            document.getElementById('withdrawal-user').textContent = user ? user.name : 'Unknown';
+            document.getElementById('withdrawal-amount-details').textContent = `₦${withdrawal.amount.toLocaleString()}`;
+            document.getElementById('withdrawal-type-details').textContent = withdrawal.type.charAt(0).toUpperCase() + withdrawal.type.split('-').join(' ');
+            document.getElementById('withdrawal-charge-details').textContent = `₦${withdrawal.charge.toLocaleString()}`;
+            document.getElementById('withdrawal-net-amount').textContent = `₦${withdrawal.netAmount.toLocaleString()}`;
+            document.getElementById('withdrawal-date').textContent = formatDate(withdrawal.createdAt);
+            document.getElementById('withdrawal-status').innerHTML = 
+                `<span class="badge ${getStatusBadgeClass(withdrawal.status)}">${withdrawal.status.charAt(0).toUpperCase() + withdrawal.status.slice(1)}</span>`;
+            document.getElementById('withdrawal-bank').textContent = withdrawal.bankName;
+            document.getElementById('withdrawal-account').textContent = withdrawal.accountNumber;
+            document.getElementById('withdrawal-account-name-details').textContent = withdrawal.accountName;
+            
+            // Show/hide actions based on status
+            const actionsDiv = document.getElementById('withdrawal-actions');
+            if (withdrawal.status === 'pending') {
+                actionsDiv.classList.remove('hidden');
+            } else {
+                actionsDiv.classList.add('hidden');
+            }
+            
+            // Set modal ID for action buttons
+            document.getElementById('withdrawal-details-modal').dataset.id = withdrawalId;
+            document.getElementById('withdrawal-details-modal').classList.add('active');
+        }
+
+        // Show Alert Modal
+        function showAlert(title, message, type) {
+            document.getElementById('alert-title').textContent = title;
+            document.getElementById('alert-message').textContent = message;
+            
+            const container = document.getElementById('alert-message-container');
+            container.className = `alert alert-${type}`;
+            
+            const icon = document.getElementById('alert-icon');
+            if (type === 'success') {
+                icon.textContent = '✓';
+            } else if (type === 'danger') {
+                icon.textContent = '✗';
+            } else if (type === 'warning') {
+                icon.textContent = '!';
+            } else {
+                icon.textContent = 'i';
+            }
+            
+            document.getElementById('alert-modal').classList.add('active');
+        }
+
+        // Clear Add User Form
+        function clearAddUserForm() {
+            document.getElementById('new-user-name').value = '';
+            document.getElementById('new-user-email').value = '';
+            document.getElementById('new-user-password').value = '';
+            document.getElementById('new-user-phone').value = '';
+            document.getElementById('new-user-role').value = 'customer';
+        }
+
+        // Clear Add Contribution Type Form
+        function clearAddContributionTypeForm() {
+            document.getElementById('new-contribution-type').value = 'daily';
+            document.getElementById('new-contribution-min').value = '';
+            document.getElementById('new-contribution-max').value = '';
+            document.getElementById('new-contribution-active').checked = true;
+        }
+
+        // Get Status Badge Class
+        function getStatusBadgeClass(status) {
+            switch (status) {
+                case 'approved':
+                case 'active':
+                    return 'badge-success';
+                case 'pending':
+                    return 'badge-warning';
+                case 'rejected':
+                case 'inactive':
+                    return 'badge-danger';
+                default:
+                    return 'badge-info';
+            }
+        }
+
+        // Format Date
+        function formatDate(date) {
+            const d = new Date(date);
+            return `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`;
+        }
+    </script>
+</body>
+</html>
